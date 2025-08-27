@@ -1,0 +1,43 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Book</title>
+</head>
+<body>
+    <h1>Add New Book</h1>
+    
+    <!-- Link back to Books List -->
+    <a href="{{ route('books.index') }}">Back to Books List</a>
+
+    <!-- Display validation errors -->
+    @if ($errors->any())
+        <div style="color: red;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <!-- Form to create a new book -->
+    <form action="{{ route('books.store') }}" method="POST">
+        @csrf
+        <div>
+            <label>Title:</label>
+            <input type="text" name="title" value="{{ old('title') }}">
+        </div>
+        <div>
+            <label>Author:</label>
+            <input type="text" name="author" value="{{ old('author') }}">
+        </div>
+        <div>
+            <label>Year:</label>
+            <input type="text" name="year" value="{{ old('year') }}">
+        </div>
+        <button type="submit">Add Book</button>
+    </form>
+</body>
+</html>
